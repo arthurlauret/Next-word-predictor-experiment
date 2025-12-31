@@ -1,0 +1,13 @@
+
+#__pycache__
+__pycache__/
+*.pyc
+
+#Outputs
+
+*.pth
+
+#Models
+checkpoints/
+*.pkl
+*.plk
