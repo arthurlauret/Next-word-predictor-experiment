@@ -56,10 +56,10 @@ While the RNN model respects basic French grammar in short sequences ("petit bra
 Despite the LSTM's ability to remember context better than a RNN, the generated text suffers also from semantic drift. This sequence "Je suis rentré dans ma chambre, et j'entrai j'ai été chassé..." has captured the probabilistic transition between "room" and "entered" but it lacks a "global state".
 
 A window of 14 tokens is a "mid-range" context. It is sufficient to maintain local grammatical agreement (gender, number) but insufficient to resolve long-range semantic dependencies (ex remembering the initial subject of a long metaphorical description).
-This illustrates the probleme of saliency. In LSTM must compress a sequence of inputs suchs as the 14 window used into a single fiwed size hidden vector, which often causes the model to lose track of critical semantic anchors over time. To resolve this, transformers use self attention mechanisms and prioritize salient information regardless of its distance within the context window.
+This illustrates the probleme of saliency. LSTM must compress a sequence of inputs suchs as the 14 window used into a single fixed size hidden vector, which often causes the model to lose track of critical semantic anchors over time (such as pronouns). To resolve this, transformers use self attention mechanisms and prioritize salient information regardless of its distance within the context window.
 
 ## An ongoing project 
 This repository represents the V1 implementation of the Next Word Predictor. While this version establishes the core pipeline, from custom tokenization to recurrent modeling, the project is part of an ongoing development cycle with the following objectives :
 - Use of Gated Recurrent Unit (GRU) and attention based mechanism such as transformers.
 - Expanding the corpus beyond *Les Misérables* to improve model's generalization.
-- A comprehensive LaTex research paper is forthcoming.
+- A comprehensive LaTex paper is forthcoming with a deeper analysis.
